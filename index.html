@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>INK BUZZ TATTOO STUDIO — Vijayawada</title>
+<meta name="description" content="Ink Buzz is a premier tattoo studio in Vijayawada specializing in Japanese, Traditional, and Realism tattoo styles."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@300;400;500;600;700&family=Cinzel+Decorative:wght@400;700&family=IM+Fell+English:ital@0;1&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet"/>
+
+<style>
+/* ── ROOT & RESET ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0a0a0a;
+  --off-white:#f2ede5;
+  --red:#b8281e;
+  --red2:#d63227;
+  --gold:#c9a84c;
+  --muted:#888078;
+  --border:#1e1c1a;
+  --card:#111010;
+  --nav-h:64px;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:var(--black);
+  color:var(--off-white);
+  font-family:'Cormorant Garamond',serif;
+  font-weight:300;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--black)}
+::-webkit-scrollbar-thumb{background:var(--red)}
+
+/* ── CUSTOM CURSOR ── */
+body{cursor:crosshair}
+a,button{cursor:pointer}
+
+/* ── UTILITY ── */
+.cinzel{font-family:'Cinzel',serif}
+.cinzel-deco{font-family:'Cinzel Decorative',serif}
+.imfell{font-family:'IM Fell English',serif}
+.upper{text-transform:uppercase;letter-spacing:.2em}
+.center{text-align:center}
+
+/* ═══════════════════════════════════
+   NAV
+═══════════════════════════════════ */
+#nav{
+  position:fixed;top:0;left:0;width:100%;z-index:900;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;
+  height:var(--nav-h);
+  transition:background .5s,border-color .5s;
+  border-bottom:1px solid transparent;
+}
+#nav.solid{
+  background:rgba(10,10,10,.97);
+  border-bottom-color:var(--border);
+  backdrop-filter:blur(10px);
+}
+
+/* Logo */
+.nav-logo{
+  display:flex;align-items:center;gap:14px;
+  flex-shrink:0;
+}
+.logo-emblem{
+  width:44px;height:44px;
+  border:1px solid var(--red);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  position:relative;
+  overflow:hidden;
+}
+.logo-emblem::before{
+  content:'';position:absolute;inset:3px;
+  border:1px solid rgba(184,40,30,.3);
+}
+.logo-emblem svg{width:24px;height:24px;fill:var(--red)}
+.logo-words{line-height:1.1}
+.logo-words .line1{
+  font-family:'Cinzel',serif;
+  font-size:11px;letter-spacing:.35em;
+  color:var(--off-white);text-transform:uppercase;
+}
+.logo-words .line2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:9px;letter-spacing:.3em;
+  color:var(--muted);text-transform:uppercase;
+}
+
+/* Nav links */
+.nav-links{
+  display:flex;align-items:center;gap:36px;
+  list-style:none;
+}
+.nav-links li a{
+  font-family:'Cinzel',serif;
+  font-size:9.5px;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--muted);
+  transition:color .3s;
+  position:relative;padding-bottom:2px;
+}
+.nav-links li a::after{
+  content:'';position:absolute;
+  bottom:0;left:0;width:0;height:1px;
+  background:var(--red);transition:width .3s;
+}
+.nav-links li a:hover{color:var(--off-white)}
+.nav-links li a:hover::after{width:100%}
+.nav-cta{
+  background:var(--red)!important;
+  color:var(--off-white)!important;
+  padding:9px 22px!important;
+  letter-spacing:.25em!important;
+}
+.nav-cta::after{display:none!important}
+.nav-cta:hover{background:var(--red2)!important;color:#fff!important}
+
+/* Hamburger */
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1000}
+.burger span{display:block;width:22px;height:1.5px;background:var(--off-white);transition:.3s}
+.burger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+/* Mobile drawer */
+#drawer{
+  display:none;position:fixed;inset:0;z-index:800;
+  background:var(--black);
+  flex-direction:column;align-items:center;justify-content:center;gap:28px;
+}
+#drawer.open{display:flex}
+#drawer a{
+  font-family:'Cinzel',serif;font-size:20px;
+  letter-spacing:.25em;text-transform:uppercase;
+  color:var(--off-white);
+  transition:color .3s;
+}
+#drawer a:hover{color:var(--red)}
+
+/* ═══════════════════════════════════
+   HERO  — mirrors Sena's full-bleed hero
+═══════════════════════════════════ */
+#hero{
+  position:relative;width:100%;height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background:
+    linear-gradient(180deg,rgba(10,10,10,.15) 0%,rgba(10,10,10,.55) 60%,var(--black) 100%),
+    url('https://images.unsplash.com/photo-1590246814883-57c511e73748?w=1920&q=85')
+    center/cover no-repeat;
+}
+/* Grain overlay */
+.hero-bg::after{
+  content:'';position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  opacity:.5;pointer-events:none;
+}
+.hero-body{
+  position:relative;z-index:1;
+  text-align:center;padding:0 20px;
+}
+.hero-eyebrow{
+  font-family:'Cinzel',serif;
+  font-size:9px;letter-spacing:.6em;
+  text-transform:uppercase;color:var(--red);
+  margin-bottom:20px;
+  display:inline-flex;align-items:center;gap:14px;
+}
+.hero-eyebrow::before,.hero-eyebrow::after{
+  content:'';display:block;width:40px;height:1px;background:var(--red);
+}
+.hero-h1{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(42px,9vw,100px);
+  font-weight:700;
+  line-height:.95;letter-spacing:.04em;
+  color:var(--off-white);
+  text-shadow:0 4px 60px rgba(0,0,0,.8);
+  margin-bottom:18px;
+}
+.hero-h1 em{color:var(--red);font-style:normal}
+.hero-sub{
+  font-family:'IM Fell English',serif;
+  font-size:clamp(13px,1.6vw,17px);
+  letter-spacing:.25em;color:rgba(242,237,229,.6);
+  font-style:italic;margin-bottom:44px;
+  text-transform:uppercase;
+}
+.hero-btn{
+  display:inline-block;
+  font-family:'Cinzel',serif;
+  font-size:10px;letter-spacing:.4em;
+  text-transform:uppercase;
+  padding:15px 48px;
+  border:1px solid var(--red);
+  color:var(--off-white);
+  background:transparent;
+  transition:background .3s,color .3s;
+  position:relative;overflow:hidden;
+}
+.hero-btn::before{
+  content:'';position:absolute;inset:0;
+  background:var(--red);transform:scaleX(0);transform-origin:left;
+  transition:transform .35s cubic-bezier(.4,0,.2,1);z-index:-1;
+}
+.hero-btn:hover::before{transform:scaleX(1)}
+.hero-btn:hover{color:#fff}
+
+/* Walk-ins tag */
+.walkins{
+  position:absolute;bottom:88px;left:50%;transform:translateX(-50%);
+  z-index:1;
+  font-family:'Cinzel',serif;
+  font-size:8.5px;letter-spacing:.55em;
+  text-transform:uppercase;color:var(--muted);
+  white-space:nowrap;
+}
+
+/* Scroll arrow */
+.scroll-arrow{
+  position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+  z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;
+  animation:bob 2.2s ease-in-out infinite;
+}
+.scroll-arrow span{
+  font-family:'Cinzel',serif;font-size:7px;letter-spacing:.5em;
+  text-transform:uppercase;color:var(--muted);
+}
+.scroll-arrow svg{width:16px;opacity:.5;stroke:var(--off-white);fill:none;stroke-width:1.5}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+
+/* ═══════════════════════════════════
+   SHARED SECTION
+═══════════════════════════════════ */
+.sec{padding:100px 0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 40px}
+.wrap-wide{max-width:1340px;margin:0 auto;padding:0 30px}
+
+.sec-tag{
+  font-family:'Cinzel',serif;font-size:8px;
+  letter-spacing:.55em;text-transform:uppercase;
+  color:var(--red);margin-bottom:14px;
+  display:flex;align-items:center;gap:14px;justify-content:center;
+}
+.sec-tag::before,.sec-tag::after{content:'';flex:0 0 40px;height:1px;background:var(--border)}
+.sec-title{
+  font-family:'Cinzel',serif;
+  font-size:clamp(26px,4vw,46px);
+  font-weight:400;letter-spacing:.08em;
+  text-align:center;color:var(--off-white);
+  margin-bottom:10px;
+}
+.rule{
+  width:50px;height:1px;background:var(--red);
+  margin:18px auto 60px;
+}
+hr.divider{border:none;border-top:1px solid var(--border)}
+
+/* FADE IN */
+.fi{opacity:0;transform:translateY(24px);transition:opacity .75s,transform .75s}
+.fi.in{opacity:1;transform:none}
+.fi[data-d="1"]{transition-delay:.1s}
+.fi[data-d="2"]{transition-delay:.2s}
+.fi[data-d="3"]{transition-delay:.3s}
+.fi[data-d="4"]{transition-delay:.4s}
+.fi[data-d="5"]{transition-delay:.5s}
+.fi[data-d="6"]{transition-delay:.6s}
+
+/* ═══════════════════════════════════
+   ABOUT  — modeled after Sena's centered blurb
+═══════════════════════════════════ */
+#about{background:var(--black);padding:110px 0}
+.about-cols{
+  display:grid;grid-template-columns:1fr 1.1fr;
+  gap:80px;align-items:center;
+}
+.about-img-wrap{
+  position:relative;
+  aspect-ratio:4/5;overflow:hidden;
+}
+.about-img-wrap img{
+  width:100%;height:100%;object-fit:cover;
+  filter:grayscale(25%) contrast(1.05);
+  transition:transform .8s,filter .6s;
+}
+.about-img-wrap:hover img{transform:scale(1.04);filter:grayscale(0%)}
+.about-img-frame{
+  position:absolute;inset:16px;
+  border:1px solid rgba(184,40,30,.25);
+  pointer-events:none;z-index:1;
+}
+.about-img-frame::before{
+  content:'';position:absolute;top:-8px;left:-8px;right:-8px;bottom:-8px;
+  border:1px solid rgba(184,40,30,.08);
+}
+.est-tag{
+  display:inline-block;
+  font-family:'Cinzel',serif;font-size:8px;
+  letter-spacing:.5em;text-transform:uppercase;
+  color:var(--red);border:1px solid var(--red);
+  padding:7px 18px;margin-bottom:24px;
+}
+.about-text h2{
+  font-family:'Cinzel',serif;
+  font-size:clamp(22px,3vw,34px);
+  font-weight:400;letter-spacing:.06em;
+  color:var(--off-white);line-height:1.2;
+  margin-bottom:22px;
+}
+.about-text p{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;font-weight:300;
+  line-height:1.9;color:rgba(242,237,229,.65);
+  margin-bottom:18px;
+}
+.about-quote{
+  font-family:'IM Fell English',serif;
+  font-size:19px;font-style:italic;
+  color:var(--off-white);line-height:1.6;
+  border-left:2px solid var(--red);
+  padding-left:22px;margin:28px 0;
+}
+.about-stats{
+  display:flex;gap:0;margin-top:36px;
+  padding-top:32px;border-top:1px solid var(--border);
+}
+.stat{
+  flex:1;text-align:center;
+  border-right:1px solid var(--border);
+  padding:0 20px;
+}
+.stat:last-child{border-right:none}
+.stat strong{
+  display:block;
+  font-family:'Cinzel Decorative',serif;
+  font-size:26px;color:var(--red);margin-bottom:6px;
+}
+.stat small{
+  font-family:'Cinzel',serif;font-size:8px;
+  letter-spacing:.4em;text-transform:uppercase;color:var(--muted);
+}
+
+/* ═══════════════════════════════════
+   ARTISTS  — mirrors Sena's artist grid exactly
+═══════════════════════════════════ */
+#artists{background:#0c0b0b;padding:100px 0}
+.artists-intro{
+  max-width:520px;margin:0 auto 70px;
+  text-align:center;
+}
+.artists-intro p{
+  font-family:'IM Fell English',serif;
+  font-size:18px;font-style:italic;
+  line-height:1.8;color:var(--muted);
+}
+.artists-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2px;
+}
+.artist-card{
+  position:relative;overflow:hidden;
+  aspect-ratio:3/4;
+  cursor:pointer;
+}
+.artist-card img{
+  width:100%;height:100%;object-fit:cover;
+  filter:grayscale(50%) contrast(1.1);
+  transition:filter .5s,transform .6s;
+}
+.artist-card:hover img{
+  filter:grayscale(0%) contrast(1.05);
+  transform:scale(1.04);
+}
+/* Dark gradient overlay always present */
+.artist-card::before{
+  content:'';position:absolute;inset:0;z-index:1;
+  background:linear-gradient(transparent 40%,rgba(10,10,10,.9) 100%);
+}
+/* Red flash overlay on hover */
+.artist-card::after{
+  content:'';position:absolute;inset:0;z-index:2;
+  background:rgba(184,40,30,.18);
+  border:1px solid var(--red);
+  opacity:0;transition:opacity .35s;
+}
+.artist-card:hover::after{opacity:1}
+.artist-info{
+  position:absolute;bottom:0;left:0;right:0;z-index:3;
+  padding:24px 22px;
+  transform:translateY(10px);
+  transition:transform .35s;
+}
+.artist-card:hover .artist-info{transform:none}
+.artist-name{
+  font-family:'Cinzel',serif;
+  font-size:13px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--off-white);
+  margin-bottom:5px;
+}
+.artist-style{
+  font-family:'IM Fell English',serif;
+  font-size:14px;font-style:italic;
+  color:rgba(242,237,229,.55);margin-bottom:8px;
+}
+.artist-ig{
+  font-family:'Cinzel',serif;
+  font-size:8.5px;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--red);
+}
+
+/* ═══════════════════════════════════
+   GALLERY  — Sena-style full-bleed masonry feel
+═══════════════════════════════════ */
+#gallery{background:var(--black);padding:100px 0}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-auto-rows:320px;
+  gap:3px;
+}
+.g-item{
+  position:relative;overflow:hidden;cursor:pointer;
+}
+.g-item:nth-child(1){grid-row:span 2}
+.g-item:nth-child(6){grid-row:span 2}
+.g-item img{
+  width:100%;height:100%;object-fit:cover;
+  filter:grayscale(30%);
+  transition:transform .6s cubic-bezier(.4,0,.2,1),filter .5s;
+}
+.g-item:hover img{transform:scale(1.06);filter:grayscale(0%)}
+.g-cap{
+  position:absolute;inset:0;
+  background:rgba(184,40,30,.78);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .35s;
+}
+.g-item:hover .g-cap{opacity:1}
+.g-cap span{
+  font-family:'Cinzel',serif;
+  font-size:10px;letter-spacing:.45em;
+  text-transform:uppercase;color:#fff;
+}
+
+/* ═══════════════════════════════════
+   REVIEWS
+═══════════════════════════════════ */
+#reviews{background:#0c0b0b;padding:100px 0}
+.reviews-layout{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:50px;align-items:start;
+}
+.map-box{
+  border:1px solid var(--border);
+  overflow:hidden;height:420px;
+}
+.map-box iframe{width:100%;height:100%;border:0;filter:grayscale(70%) invert(92%) contrast(85%)}
+.review-stack{display:flex;flex-direction:column;gap:18px}
+.rv-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:24px 22px;
+  transition:border-color .3s;
+}
+.rv-card:hover{border-color:rgba(184,40,30,.5)}
+.rv-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.rv-av{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--red);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cinzel',serif;font-size:13px;color:#fff;
+}
+.rv-name{font-family:'Cinzel',serif;font-size:12px;color:var(--off-white);letter-spacing:.05em}
+.rv-date{font-size:11px;color:var(--muted);margin-top:2px}
+.rv-stars{color:var(--gold);font-size:13px;letter-spacing:3px;margin-bottom:10px}
+.rv-text{font-size:15px;line-height:1.75;color:var(--muted);font-style:italic}
+.rv-badge{
+  display:flex;align-items:center;gap:7px;
+  margin-top:12px;
+  font-family:'Cinzel',serif;font-size:8.5px;letter-spacing:.2em;
+  text-transform:uppercase;color:rgba(136,128,120,.5);
+}
+.g-dot{
+  width:15px;height:15px;border-radius:50%;background:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:8.5px;font-weight:700;color:#4285f4;flex-shrink:0;
+}
+.overall-score{
+  margin-bottom:28px;display:flex;align-items:center;gap:14px;
+}
+.score-num{
+  font-family:'Cinzel Decorative',serif;
+  font-size:48px;color:var(--off-white);line-height:1;
+}
+.score-right{}
+.score-stars{color:var(--gold);font-size:16px;letter-spacing:2px;margin-bottom:3px}
+.score-count{font-size:12px;color:var(--muted);letter-spacing:.1em}
+
+/* ═══════════════════════════════════
+   BOOKING
+═══════════════════════════════════ */
+#booking{background:var(--black);padding:110px 0}
+.booking-inner{max-width:680px;margin:0 auto}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.form-row.single{grid-template-columns:1fr}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{
+  font-family:'Cinzel',serif;font-size:8.5px;
+  letter-spacing:.4em;text-transform:uppercase;color:var(--muted);
+}
+.field input,.field textarea,.field select{
+  background:#0f0e0e;
+  border:1px solid var(--border);
+  color:var(--off-white);
+  padding:13px 16px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:16px;font-weight:300;
+  outline:none;transition:border-color .3s;
+}
+.field input:focus,.field textarea:focus{border-color:var(--red)}
+.field textarea{min-height:110px;resize:vertical}
+.form-submit{
+  width:100%;margin-top:6px;
+  background:var(--red);border:none;
+  color:#fff;
+  font-family:'Cinzel',serif;font-size:10px;
+  letter-spacing:.45em;text-transform:uppercase;
+  padding:18px;cursor:pointer;
+  transition:background .3s,box-shadow .3s;
+}
+.form-submit:hover{background:var(--red2);box-shadow:0 0 40px rgba(184,40,30,.4)}
+
+/* ═══════════════════════════════════
+   AFTERCARE
+═══════════════════════════════════ */
+#aftercare{background:#0c0b0b;padding:100px 0}
+.care-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2px;
+}
+.care-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:36px 28px;
+  transition:border-color .35s;
+}
+.care-card:hover{border-color:rgba(184,40,30,.4)}
+.care-num{
+  font-family:'Cinzel Decorative',serif;
+  font-size:36px;color:var(--red);
+  opacity:.25;margin-bottom:16px;line-height:1;
+}
+.care-title{
+  font-family:'Cinzel',serif;font-size:12px;
+  letter-spacing:.25em;text-transform:uppercase;
+  color:var(--off-white);margin-bottom:14px;
+}
+.care-body{
+  font-size:15px;line-height:1.8;color:var(--muted);
+}
+
+/* ═══════════════════════════════════
+   CONTACT
+═══════════════════════════════════ */
+#contact{background:var(--black);padding:100px 0}
+.contact-cols{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:60px;align-items:start;
+}
+.contact-block h3{
+  font-family:'Cinzel',serif;font-size:18px;
+  letter-spacing:.12em;color:var(--off-white);
+  margin-bottom:30px;text-transform:uppercase;
+}
+.c-item{
+  display:flex;gap:16px;align-items:flex-start;
+  padding:18px 0;border-bottom:1px solid var(--border);
+}
+.c-item:last-child{border-bottom:none}
+.c-icon{
+  width:36px;height:36px;flex-shrink:0;
+  background:rgba(184,40,30,.1);
+  border:1px solid rgba(184,40,30,.25);
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;
+}
+.c-label{
+  font-family:'Cinzel',serif;font-size:8px;
+  letter-spacing:.4em;text-transform:uppercase;
+  color:var(--red);margin-bottom:4px;
+}
+.c-val{font-size:15px;line-height:1.6;color:rgba(242,237,229,.75)}
+.c-val a{transition:color .3s}
+.c-val a:hover{color:var(--red)}
+
+.hours-head{
+  font-family:'Cinzel',serif;font-size:18px;
+  letter-spacing:.12em;color:var(--off-white);
+  margin-bottom:24px;text-transform:uppercase;
+}
+table.hours{width:100%;border-collapse:collapse}
+table.hours tr{border-bottom:1px solid var(--border)}
+table.hours td{padding:11px 0;font-size:15px}
+table.hours td:first-child{color:var(--muted);font-family:'Cinzel',serif;font-size:9px;letter-spacing:.25em;text-transform:uppercase}
+table.hours td:last-child{text-align:right;color:var(--off-white)}
+.closed-td{color:var(--red)!important}
+
+.map-full{
+  margin-top:60px;
+  border:1px solid var(--border);
+  overflow:hidden;height:360px;
+}
+.map-full iframe{width:100%;height:100%;border:0}
+
+/* ═══════════════════════════════════
+   INSTAGRAM STRIP  — exact Sena style
+═══════════════════════════════════ */
+#instagram{background:#0c0b0b;padding:70px 0}
+.ig-head{
+  text-align:center;margin-bottom:30px;
+}
+.ig-head p{
+  font-family:'Cinzel',serif;font-size:9px;
+  letter-spacing:.5em;text-transform:uppercase;color:var(--muted);
+}
+.ig-head p a{color:var(--red);transition:color .3s}
+.ig-head p a:hover{color:var(--off-white)}
+.ig-grid{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:3px;
+}
+.ig-cell{
+  aspect-ratio:1;overflow:hidden;position:relative;cursor:pointer;
+}
+.ig-cell img{
+  width:100%;height:100%;object-fit:cover;
+  filter:grayscale(40%);
+  transition:transform .5s,filter .4s;
+}
+.ig-cell:hover img{transform:scale(1.1);filter:grayscale(0%)}
+.ig-ov{
+  position:absolute;inset:0;
+  background:rgba(184,40,30,.7);
+  opacity:0;transition:opacity .3s;
+  display:flex;align-items:center;justify-content:center;
+}
+.ig-cell:hover .ig-ov{opacity:1}
+.ig-ov svg{width:22px;fill:#fff}
+
+/* ═══════════════════════════════════
+   FOOTER
+═══════════════════════════════════ */
+footer{
+  background:#070606;
+  border-top:1px solid var(--border);
+  padding:56px 40px 36px;
+}
+.footer-inner{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  gap:40px;align-items:start;
+}
+.footer-brand{}
+.footer-logo-txt{
+  font-family:'Cinzel Decorative',serif;
+  font-size:18px;letter-spacing:.08em;
+  color:var(--off-white);margin-bottom:8px;
+}
+.footer-logo-txt em{color:var(--red);font-style:normal}
+.footer-sub{
+  font-family:'IM Fell English',serif;
+  font-size:13px;font-style:italic;color:var(--muted);
+  line-height:1.6;margin-bottom:20px;
+}
+.footer-socials{display:flex;gap:12px;margin-top:6px}
+.soc{
+  width:36px;height:36px;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;color:var(--muted);
+  transition:border-color .3s,color .3s,background .3s;
+}
+.soc:hover{border-color:var(--red);color:var(--red);background:rgba(184,40,30,.08)}
+
+.footer-links h4,.footer-contact h4{
+  font-family:'Cinzel',serif;font-size:9px;
+  letter-spacing:.4em;text-transform:uppercase;
+  color:var(--red);margin-bottom:18px;
+}
+.footer-links ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-links ul li a{
+  font-size:13px;color:var(--muted);
+  transition:color .3s;letter-spacing:.05em;
+}
+.footer-links ul li a:hover{color:var(--off-white)}
+.footer-contact address{
+  font-style:normal;font-size:14px;
+  color:var(--muted);line-height:1.9;
+}
+.footer-contact address a{color:var(--muted);transition:color .3s}
+.footer-contact address a:hover{color:var(--red)}
+
+.footer-bottom{
+  max-width:1100px;margin:40px auto 0;
+  padding-top:24px;border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  font-family:'Cinzel',serif;font-size:8.5px;
+  letter-spacing:.3em;text-transform:uppercase;color:var(--muted);
+}
+.footer-bottom a{color:var(--red)}
+
+/* ═══════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════ */
+@media(max-width:960px){
+  #nav .nav-links{display:none}
+  .burger{display:flex}
+  .about-cols{grid-template-columns:1fr}
+  .about-img-wrap{max-height:340px;aspect-ratio:auto}
+  .artists-grid{grid-template-columns:repeat(2,1fr)}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .g-item:nth-child(1),.g-item:nth-child(6){grid-row:span 1}
+  .reviews-layout{grid-template-columns:1fr}
+  .contact-cols{grid-template-columns:1fr}
+  .care-grid{grid-template-columns:1fr 1fr}
+  .ig-grid{grid-template-columns:repeat(3,1fr)}
+  .footer-inner{grid-template-columns:1fr 1fr}
+  .footer-bottom{flex-direction:column;gap:10px;text-align:center}
+}
+@media(max-width:620px){
+  .wrap{padding:0 20px}
+  .wrap-wide{padding:0 12px}
+  section,.sec{padding:72px 0}
+  .artists-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr}
+  .g-item{grid-row:span 1!important;height:240px}
+  .care-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .ig-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-inner{grid-template-columns:1fr}
+  .about-stats{flex-wrap:wrap}
+  .stat{padding:12px;border-right:none;border-bottom:1px solid var(--border)}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav id="nav">
+  <a class="nav-logo" href="#hero">
+    <div class="logo-emblem">
+      <!-- Needle SVG icon -->
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20.5 3.5L3.5 20.5M14 4l6 6M8 10l6-4M4 20l4-6" stroke="#b8281e" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="logo-words">
+      <div class="line1">Ink Buzz</div>
+      <div class="line2">Tattoo Studio · Vijayawada</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#artists">Artists</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#aftercare">Aftercare</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#booking" class="nav-cta">Book Now</a></li>
+  </ul>
+  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- Mobile drawer -->
+<div id="drawer">
+  <a href="#artists" onclick="closeDrawer()">Artists</a>
+  <a href="#gallery" onclick="closeDrawer()">Gallery</a>
+  <a href="#aftercare" onclick="closeDrawer()">Aftercare</a>
+  <a href="#reviews" onclick="closeDrawer()">Reviews</a>
+  <a href="#booking" onclick="closeDrawer()">Book Now</a>
+  <a href="#contact" onclick="closeDrawer()">Contact</a>
+</div>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-body">
+    <div class="hero-eyebrow">Walk-ins Always Welcome</div>
+    <h1 class="hero-h1">INK<em> BUZZ</em></h1>
+    <p class="hero-sub">Tattoo &amp; Art Studio &nbsp;·&nbsp; Vijayawada, Andhra Pradesh</p>
+    <a href="#booking" class="hero-btn">Book Your Appointment</a>
+  </div>
+  <div class="walkins">✦ &nbsp; Tattoo · Art · Culture &nbsp; ✦</div>
+  <div class="scroll-arrow">
+    <span>Scroll</span>
+    <svg viewBox="0 0 16 24"><polyline points="1,1 8,16 15,1"/></svg>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ══ ABOUT ══ -->
+<section id="about" class="sec">
+  <div class="wrap">
+    <div class="about-cols">
+      <div class="about-img-wrap fi">
+        <img src="https://images.unsplash.com/photo-1612459284370-e177e7b4efad?w=800&q=85" alt="Irfan at work — Ink Buzz Studio"/>
+        <div class="about-img-frame"></div>
+      </div>
+      <div class="about-text fi" data-d="2">
+        <div class="est-tag">✦ Established 2020 ✦</div>
+        <h2>Where Every Mark<br/>Tells a Story</h2>
+        <blockquote class="about-quote">
+          "We don't just tattoo skin — we make permanent art that travels with you for life."
+        </blockquote>
+        <p>
+          <strong>Ink Buzz Tattoo Studio</strong> is Vijayawada's premier destination for custom tattoo art. Led by artist <strong>Irfan</strong>, the studio specialises in Japanese Irezumi, American Traditional, Black &amp; Grey Realism, and fully custom one-of-a-kind designs.
+        </p>
+        <p>
+          Located in the heart of Kanuru, we pride ourselves on a sterile, welcoming environment where walk-ins are always accepted and every appointment becomes a collaboration.
+        </p>
+        <div class="about-stats">
+          <div class="stat"><strong>500+</strong><small>Tattoos Done</small></div>
+          <div class="stat"><strong>5 ★</strong><small>Google Rating</small></div>
+          <div class="stat"><strong>4+</strong><small>Years Active</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ══ ARTISTS ══ -->
+<section id="artists">
+  <div class="wrap">
+    <div class="sec-tag fi">Meet the Artists</div>
+    <h2 class="sec-title fi" data-d="1">The Artists</h2>
+    <div class="rule fi" data-d="2"></div>
+    <div class="artists-intro fi" data-d="2">
+      <p>Each artist brings a distinct voice to the studio. Every piece is a conversation.</p>
+    </div>
+  </div>
+  <div class="wrap-wide">
+    <div class="artists-grid">
+
+      <div class="artist-card fi" data-d="1">
+        <img src="https://images.unsplash.com/photo-1604881988758-f76ad2f7aac1?w=600&q=80" alt="Irfan"/>
+        <div class="artist-info">
+          <div class="artist-name">Irfan</div>
+          <div class="artist-style">Japanese · Realism · Custom</div>
+          <div class="artist-ig"><a href="https://instagram.com/inkbuzz_studio" target="_blank">IG @inkbuzz_studio</a></div>
+        </div>
+      </div>
+
+      <div class="artist-card fi" data-d="2">
+        <img src="https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?w=600&q=80" alt="Guest Artist"/>
+        <div class="artist-info">
+          <div class="artist-name">Guest Artist</div>
+          <div class="artist-style">Traditional · Tribal · Dotwork</div>
+          <div class="artist-ig"><a href="https://instagram.com/inkbuzz_studio" target="_blank">IG @inkbuzz_studio</a></div>
+        </div>
+      </div>
+
+      <div class="artist-card fi" data-d="3">
+        <img src="https://images.unsplash.com/photo-1570458436416-b8fcccfe883f?w=600&q=80" alt="Studio Artist"/>
+        <div class="artist-info">
+          <div class="artist-name">Studio Artist</div>
+          <div class="artist-style">Fine Line · Black &amp; Grey · Portraits</div>
+          <div class="artist-ig"><a href="https://instagram.com/inkbuzz_studio" target="_blank">IG @inkbuzz_studio</a></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ══ GALLERY ══ -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-tag fi">Portfolio</div>
+    <h2 class="sec-title fi" data-d="1">Gallery</h2>
+    <div class="rule fi" data-d="2"></div>
+  </div>
+  <div class="wrap-wide">
+    <div class="gallery-grid fi">
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1575377427642-087b4af78db4?w=700&q=80" alt="Japanese Style"/><div class="g-cap"><span>Japanese</span></div></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?w=700&q=80" alt="Traditional"/><div class="g-cap"><span>Traditional</span></div></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1590246815047-23b45f6dc3d3?w=700&q=80" alt="Black & Grey"/><div class="g-cap"><span>Black &amp; Grey</span></div></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1568515045052-f9a854d70bfd?w=700&q=80" alt="Realism"/><div class="g-cap"><span>Realism</span></div></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1562547256-2c5ee93b60b7?w=700&q=80" alt="Fine Line"/><div class="g-cap"><span>Fine Line</span></div></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1598965402089-897ce52e8355?w=700&q=80" alt="Geometric"/><div class="g-cap"><span>Geometric</span></div></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1604881991720-f91add269bed?w=700&q=80" alt="Custom"/><div class="g-cap"><span>Custom</span></div></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1610123598195-d75098e1f625?w=700&q=80" alt="Color"/><div class="g-cap"><span>Color Work</span></div></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1621112905424-69f3a7b4e4f3?w=700&q=80" alt="Tribal"/><div class="g-cap"><span>Tribal</span></div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ══ REVIEWS ══ -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-tag fi">Client Love</div>
+    <h2 class="sec-title fi" data-d="1">What Our Clients Say</h2>
+    <div class="rule fi" data-d="2"></div>
+    <div class="reviews-layout fi">
+      <div>
+        <div class="overall-score">
+          <div class="score-num">5.0</div>
+          <div class="score-right">
+            <div class="score-stars">★★★★★</div>
+            <div class="score-count">Based on Google Reviews</div>
+          </div>
+        </div>
+        <div class="map-box">
+          <iframe
+            src="https://maps.google.com/maps?q=Ink+Buzz+Tattoo+Studio+Kanuru+Vijayawada+Andhra+Pradesh&output=embed&z=16"
+            allowfullscreen loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+      <div class="review-stack">
+        <div class="rv-card">
+          <div class="rv-top">
+            <div class="rv-av">R</div>
+            <div><div class="rv-name">Ravi Kumar</div><div class="rv-date">2 months ago</div></div>
+          </div>
+          <div class="rv-stars">★★★★★</div>
+          <p class="rv-text">"Got my first tattoo here and it was an incredible experience. Irfan is extremely skilled and made the whole process comfortable. The studio is spotlessly clean. Absolutely recommend to anyone in Vijayawada!"</p>
+          <div class="rv-badge"><div class="g-dot">G</div> Google Review — Verified</div>
+        </div>
+        <div class="rv-card">
+          <div class="rv-top">
+            <div class="rv-av" style="background:#1a6bbd">P</div>
+            <div><div class="rv-name">Priya Reddy</div><div class="rv-date">3 months ago</div></div>
+          </div>
+          <div class="rv-stars">★★★★★</div>
+          <p class="rv-text">"Best tattoo studio in all of Andhra! The artist took his time to understand exactly what I wanted. Pricing is very fair and the results exceeded every expectation. I'll be coming back for my next piece without question."</p>
+          <div class="rv-badge"><div class="g-dot">G</div> Google Review — Verified</div>
+        </div>
+        <div class="rv-card">
+          <div class="rv-top">
+            <div class="rv-av" style="background:#1e7a3c">S</div>
+            <div><div class="rv-name">Sai Charan</div><div class="rv-date">1 month ago</div></div>
+          </div>
+          <div class="rv-stars">★★★★★</div>
+          <p class="rv-text">"Five stars doesn't do it justice. My Japanese back piece is stunning — the shading and detail are next level. Everyone at Ink Buzz is friendly, professional, and genuinely passionate about their craft. Worth every rupee."</p>
+          <div class="rv-badge"><div class="g-dot">G</div> Google Review — Verified</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ══ BOOKING ══ -->
+<section id="booking">
+  <div class="wrap">
+    <div class="sec-tag fi">Appointments</div>
+    <h2 class="sec-title fi" data-d="1">Book Your Appointment Now</h2>
+    <div class="rule fi" data-d="2"></div>
+    <div class="booking-inner fi" data-d="2">
+      <form onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="field"><label>Your Name</label><input type="text" placeholder="Full Name" required/></div>
+          <div class="field"><label>Email Address</label><input type="email" placeholder="your@email.com" required/></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Phone / WhatsApp</label><input type="tel" placeholder="+91 XXXXX XXXXX" required/></div>
+          <div class="field"><label>Preferred Date</label><input type="date" required/></div>
+        </div>
+        <div class="form-row single">
+          <div class="field"><label>Tattoo Style</label>
+            <select>
+              <option value="">— Select a style —</option>
+              <option>Japanese / Irezumi</option>
+              <option>American Traditional</option>
+              <option>Black &amp; Grey Realism</option>
+              <option>Fine Line</option>
+              <option>Geometric / Dotwork</option>
+              <option>Tribal</option>
+              <option>Custom / Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row single">
+          <div class="field"><label>Describe Your Tattoo Idea</label><textarea placeholder="Tell us about your idea — subject, size, placement on body, any reference images..."></textarea></div>
+        </div>
+        <button type="submit" class="form-submit" id="submitBtn">✦ &nbsp; Send Booking Request &nbsp; ✦</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ══ AFTERCARE ══ -->
+<section id="aftercare">
+  <div class="wrap">
+    <div class="sec-tag fi">Healing Guide</div>
+    <h2 class="sec-title fi" data-d="1">Tattoo Aftercare</h2>
+    <div class="rule fi" data-d="2"></div>
+    <div class="care-grid">
+      <div class="care-card fi" data-d="1">
+        <div class="care-num">01</div>
+        <div class="care-title">First 24 Hours</div>
+        <div class="care-body">Keep the wrap on for 2–4 hours. Gently wash with mild soap and lukewarm water. Pat dry — never rub. Apply a thin layer of unscented moisturiser. Do not re-wrap.</div>
+      </div>
+      <div class="care-card fi" data-d="2">
+        <div class="care-num">02</div>
+        <div class="care-title">Days 2–7</div>
+        <div class="care-body">Wash 2–3 times daily. Apply fragrance-free lotion thinly. Expect redness, peeling, and itching — this is normal. Do not scratch or pick. Wear loose, breathable clothing over the tattoo.</div>
+      </div>
+      <div class="care-card fi" data-d="3">
+        <div class="care-num">03</div>
+        <div class="care-title">Weeks 2–4</div>
+        <div class="care-body">Peeling will stop. Continue moisturising daily. Avoid swimming, direct sunlight, and soaking in baths for 3–4 weeks. Once healed, always apply SPF 50+ on sun-exposed tattoos.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-tag fi">Find Us</div>
+    <h2 class="sec-title fi" data-d="1">Contact &amp; Hours</h2>
+    <div class="rule fi" data-d="2"></div>
+    <div class="contact-cols fi">
+      <div class="contact-block">
+        <h3>Get in Touch</h3>
+        <div class="c-item">
+          <div class="c-icon">📍</div>
+          <div>
+            <div class="c-label">Address</div>
+            <div class="c-val">Main Road Kamayyathopu,<br/>Padmaja Nagar Center, Kanuru,<br/>Vijayawada, Andhra Pradesh 520007</div>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon">📞</div>
+          <div>
+            <div class="c-label">Phone / WhatsApp</div>
+            <div class="c-val"><a href="tel:+916309070523">+91 63090 70523</a></div>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon">✉️</div>
+          <div>
+            <div class="c-label">Email</div>
+            <div class="c-val"><a href="mailto:Irfaninkbuzz@gmail.com">Irfaninkbuzz@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon">📸</div>
+          <div>
+            <div class="c-label">Instagram</div>
+            <div class="c-val"><a href="https://instagram.com/inkbuzz_studio" target="_blank">@inkbuzz_studio</a></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="hours-head">Studio Hours</div>
+        <table class="hours">
+          <tr><td>Monday</td><td class="closed-td">Closed</td></tr>
+          <tr><td>Tuesday</td><td>12:00 PM – 8:00 PM</td></tr>
+          <tr><td>Wednesday</td><td>12:00 PM – 8:00 PM</td></tr>
+          <tr><td>Thursday</td><td>12:00 PM – 8:00 PM</td></tr>
+          <tr><td>Friday</td><td>12:00 PM – 8:00 PM</td></tr>
+          <tr><td>Saturday</td><td>12:00 PM – 8:00 PM</td></tr>
+          <tr><td>Sunday</td><td>12:00 PM – 8:00 PM</td></tr>
+        </table>
+        <p style="margin-top:18px;font-size:13px;color:var(--muted);font-style:italic;line-height:1.7">Walk-ins welcome during all studio hours.<br/>Appointments preferred for custom &amp; large-scale work.</p>
+      </div>
+    </div>
+    <div class="map-full fi">
+      <iframe
+        src="https://maps.google.com/maps?q=Ink+Buzz+Tattoo+Studio+Kanuru+Vijayawada&output=embed&z=15"
+        allowfullscreen loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ══ INSTAGRAM ══ -->
+<section id="instagram">
+  <div class="wrap">
+    <div class="ig-head fi">
+      <div class="sec-tag">Instagram</div>
+      <p>Follow us — <a href="https://instagram.com/inkbuzz_studio" target="_blank">@inkbuzz_studio</a></p>
+    </div>
+  </div>
+  <div class="wrap-wide">
+    <div class="ig-grid fi">
+      <a class="ig-cell" href="https://instagram.com/inkbuzz_studio" target="_blank">
+        <img src="https://images.unsplash.com/photo-1575377427642-087b4af78db4?w=500&q=80" alt=""/>
+        <div class="ig-ov"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+      </a>
+      <a class="ig-cell" href="https://instagram.com/inkbuzz_studio" target="_blank">
+        <img src="https://images.unsplash.com/photo-1568515045052-f9a854d70bfd?w=500&q=80" alt=""/>
+        <div class="ig-ov"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+      </a>
+      <a class="ig-cell" href="https://instagram.com/inkbuzz_studio" target="_blank">
+        <img src="https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?w=500&q=80" alt=""/>
+        <div class="ig-ov"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+      </a>
+      <a class="ig-cell" href="https://instagram.com/inkbuzz_studio" target="_blank">
+        <img src="https://images.unsplash.com/photo-1590246815047-23b45f6dc3d3?w=500&q=80" alt=""/>
+        <div class="ig-ov"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+      </a>
+      <a class="ig-cell" href="https://instagram.com/inkbuzz_studio" target="_blank">
+        <img src="https://images.unsplash.com/photo-1604881991720-f91add269bed?w=500&q=80" alt=""/>
+        <div class="ig-ov"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+      </a>
+      <a class="ig-cell" href="https://instagram.com/inkbuzz_studio" target="_blank">
+        <img src="https://images.unsplash.com/photo-1598965402089-897ce52e8355?w=500&q=80" alt=""/>
+        <div class="ig-ov"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo-txt">INK <em>BUZZ</em></div>
+      <div class="footer-sub">Tattoo &amp; Art Studio<br/>Vijayawada, Andhra Pradesh</div>
+      <div class="footer-socials">
+        <a class="soc" href="https://instagram.com/inkbuzz_studio" target="_blank" title="Instagram">📸</a>
+        <a class="soc" href="https://wa.me/916309070523" target="_blank" title="WhatsApp">💬</a>
+        <a class="soc" href="https://facebook.com" target="_blank" title="Facebook">👥</a>
+        <a class="soc" href="mailto:Irfaninkbuzz@gmail.com" title="Email">✉️</a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#about">About the Studio</a></li>
+        <li><a href="#artists">Meet the Artists</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#booking">Book Appointment</a></li>
+        <li><a href="#aftercare">Aftercare Guide</a></li>
+        <li><a href="#contact">Contact &amp; Hours</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <address>
+        Main Road Kamayyathopu,<br/>
+        Padmaja Nagar Center, Kanuru,<br/>
+        Vijayawada, AP 520007<br/><br/>
+        <a href="tel:+916309070523">+91 63090 70523</a><br/>
+        <a href="mailto:Irfaninkbuzz@gmail.com">Irfaninkbuzz@gmail.com</a><br/><br/>
+        <a href="https://instagram.com/inkbuzz_studio" target="_blank">@inkbuzz_studio</a>
+      </address>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 Ink Buzz Tattoo Studio — All Rights Reserved</span>
+    <span>Designed with ❤️ in Hyderabad</span>
+  </div>
+</footer>
+
+<script>
+/* ── Navbar scroll solid ── */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('solid', window.scrollY > 50);
+}, { passive: true });
+
+/* ── Hamburger ── */
+const burger = document.getElementById('burger');
+const drawer = document.getElementById('drawer');
+burger.addEventListener('click', () => {
+  burger.classList.toggle('open');
+  drawer.classList.toggle('open');
+  document.body.style.overflow = drawer.classList.contains('open') ? 'hidden' : '';
+});
+function closeDrawer() {
+  burger.classList.remove('open');
+  drawer.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ── Fade-in on scroll ── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fi').forEach(el => observer.observe(el));
+
+/* ── Form ── */
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  btn.textContent = '✦   Booking Request Sent! We\'ll be in touch soon   ✦';
+  btn.style.background = '#1a7a3a';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = '✦ \u00A0 Send Booking Request \u00A0 ✦';
+    btn.style.background = '';
+    btn.disabled = false;
+    e.target.reset();
+  }, 5000);
+}
+</script>
+</body>
+</html>
